@@ -47,12 +47,12 @@ header{position:absolute;z-index:4;top:0;left:0;width:100%;height:72px;pointer-e
 .spec dd{font-size:14.5px;letter-spacing:.008em;font-weight:560;margin-top:7.5px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pending .word,.pending #bikeCanvas,.pending header,.pending .arrow,.pending .specs{opacity:0}
-.fallback-bike{display:none;position:absolute;z-index:2;left:50%;top:34%;width:min(78vw,1080px);height:auto;transform:translate(-50%,-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 22px 15px rgba(0,0,0,.2))}
-.fallback-bike .paint{fill:var(--bike-paint,#782956)}
+#bikeCanvas{display:none!important}
+.fallback-bike{display:block;position:absolute;z-index:2;left:50%;top:48%;width:min(78vw,1080px);height:auto;transform:translate(-50%,-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 22px 15px rgba(0,0,0,.24))}
+.fallback-bike .paint{fill:var(--bike-paint,#782956);transition:fill .35s ease}
 .fallback-bike .dark{fill:#17191d}
 .fallback-bike .metal{fill:#aeb5bd}
 .fallback-bike .glass{fill:#252d3b}
-@media(max-aspect-ratio:6/5){.fallback-bike{top:39%;width:min(96vw,760px)}}
 
 @media(max-aspect-ratio:6/5){
  header{height:56px}.menu{left:16px;top:13px;width:34px;height:34px}.logo{top:30px;font-size:17px}.contact{right:16px;top:14px;width:98px;height:32px;font-size:11.5px}
