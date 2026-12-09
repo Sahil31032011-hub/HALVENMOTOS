@@ -47,6 +47,13 @@ header{position:absolute;z-index:4;top:0;left:0;width:100%;height:72px;pointer-e
 .spec dd{font-size:14.5px;letter-spacing:.008em;font-weight:560;margin-top:7.5px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pending .word,.pending #bikeCanvas,.pending header,.pending .arrow,.pending .specs{opacity:0}
+.fallback-bike{display:none;position:absolute;z-index:2;left:50%;top:34%;width:min(78vw,1080px);height:auto;transform:translate(-50%,-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 22px 15px rgba(0,0,0,.2))}
+.fallback-bike .paint{fill:var(--bike-paint,#782956)}
+.fallback-bike .dark{fill:#17191d}
+.fallback-bike .metal{fill:#aeb5bd}
+.fallback-bike .glass{fill:#252d3b}
+@media(max-aspect-ratio:6/5){.fallback-bike{top:39%;width:min(96vw,760px)}}
+
 @media(max-aspect-ratio:6/5){
  header{height:56px}.menu{left:16px;top:13px;width:34px;height:34px}.logo{top:30px;font-size:17px}.contact{right:16px;top:14px;width:98px;height:32px;font-size:11.5px}
  .word{top:15%;width:calc(100% - 14px)}
@@ -91,6 +98,41 @@ header{position:absolute;z-index:4;top:0;left:0;width:100%;height:72px;pointer-e
  <h1 class="sr-only">Ride out</h1>
  <svg class="word" aria-hidden="true" viewBox="0 0 1357 198.5" preserveAspectRatio="none"><text x="0" y="198.5" font-size="283">RIDE OUT</text></svg>
  <canvas id="bikeCanvas" aria-hidden="true"></canvas>
+ <svg class="fallback-bike" id="fallbackBike" viewBox="0 0 1200 520" aria-hidden="true">
+  <defs><linearGradient id="bikeShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+  <g opacity=".2" transform="translate(-360,-65) scale(.72)" filter="url(#none)"><circle cx="290" cy="380" r="91" fill="none" stroke="#111" stroke-width="22"/><circle cx="290" cy="380" r="54" fill="none" stroke="#ddd" stroke-width="8"/><circle cx="850" cy="380" r="91" fill="none" stroke="#111" stroke-width="22"/><path class="paint" d="M240 300 340 240 490 230 610 175 760 185 880 255 950 305 870 340 710 325 570 340 430 330 320 350Z"/></g>
+  <ellipse cx="600" cy="446" rx="500" ry="23" fill="#111" opacity=".22"/>
+  <g>
+   <circle cx="280" cy="365" r="112" class="dark"/><circle cx="280" cy="365" r="82" fill="none" stroke="#aeb5bd" stroke-width="9"/><circle cx="280" cy="365" r="14" class="metal"/>
+   <circle cx="900" cy="365" r="112" class="dark"/><circle cx="900" cy="365" r="82" fill="none" stroke="#aeb5bd" stroke-width="9"/><circle cx="900" cy="365" r="14" class="metal"/>
+   <path d="M280 365 420 260 575 340 720 270 900 365 785 390 635 380 500 390Z" fill="none" stroke="#20242b" stroke-width="25" stroke-linejoin="round"/>
+   <path d="m410 270 75-65 125-15 112 42-43 54-120 54-112-5Z" class="dark"/>
+   <path d="m440 254 84-88 112-18 90 38-52 65-120 54-90-7Z" class="paint"/>
+   <path d="m440 254 84-88 112-18 90 38-52 65-120 54-90-7Z" fill="url(#bikeShine)"/>
+   <path d="m525 163 38-64 120-7 68 48-20 34-91-30-77 37Z" class="dark"/>
+   <path d="m565 100 24-55 74 3 55 47-16 27-64-32Z" class="glass"/>
+   <path d="m425 260-108 35-35 68 129-5 85-62Z" class="paint"/>
+   <path d="m328 292 95-33 44 26-55 49-106 10Z" fill="#f1f2f4"/>
+   <path d="m700 225 100 9 75 73-45 50-112-42-78-53Z" class="paint"/>
+   <path d="m800 235 85 42 40 63-78-10-60-46Z" class="dark"/>
+   <path d="m485 307 150 4 88 59-35 28-154-16-92-37Z" class="dark"/>
+   <path d="m565 325 75 7 34 47-88 1-56-24Z" class="metal"/>
+   <path d="m510 385 185 5 33 19-193 1Z" class="dark"/>
+   <path d="m680 185 100-15 73 36-12 18-104-14Z" class="metal"/>
+   <path d="m792 209 68 10 31 23-67-5Z" fill="#fff"/>
+   <path d="m405 250-82-29-32 7 42 43 79 8Z" class="dark"/>
+   <path d="m327 229-40-27-27 8 33 29Z" class="metal"/>
+   <path d="m455 166 45-26 75-5-20 17-60 19Z" fill="#17191d"/>
+   <path d="m610 141 34-16 62 23-11 14-51-8Z" fill="#e8edf2"/>
+   <path d="m315 295-26 67 45 3 32-58Z" class="metal"/>
+   <path d="m855 291 32 67 31 0-27-66Z" class="metal"/>
+   <path d="m450 210 45-19 17 9-47 24Z" fill="#fff" opacity=".85"/>
+   <path d="m760 248 48 8 18 19-57-6Z" fill="#fff" opacity=".8"/>
+   <path d="m535 393 90 0-16 19-72-3Z" class="dark"/>
+   <path d="m495 416 206 0 22 10-226 0Z" class="dark"/>
+   <path d="m420 267-15-58 25-5 32 60M760 269l28-58 19 7-9 73" fill="none" stroke="#242830" stroke-width="18"/>
+  </g>
+ </svg>
  <div class="drag-surface" id="dragSurface" aria-hidden="true"></div>
  <header>
   <button class="menu" aria-label="Open menu"><svg viewBox="0 0 12 10" aria-hidden="true"><path d="M0 1.2h12M0 5h12M0 8.8h12" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
@@ -127,7 +169,7 @@ function colorAt(p){const i=Math.floor(p),f=p-i;return mixColor(hex(colors[mod(i
 function rgb(c){return 'rgb('+c.join(',')+')'}
 function ease(x){let lo=0,hi=1,t=x;for(let i=0;i<24;i++){t=(lo+hi)/2;const omt=1-t,y=3*omt*t*t*.98+t*t*t;if(y<x)lo=t;else hi=t}const omt=1-t;return 3*omt*t*t*.98+t*t*t}
 function inverse(y){let lo=0,hi=1;for(let i=0;i<24;i++){const m=(lo+hi)/2;if(ease(m)<y)lo=m;else hi=m}return (lo+hi)/2*1400}
-function gradient(c){const amounts=[-.34,-.26,-.20,-.08,0,.08,.21,.36,.53,.66,.755,.82],rows=[0,70,120,200,248,300,380,450,530,610,700,810];const stops=rows.map((r,i)=>{const y=r<=159?r/159*layout.wordTop:r<=628?layout.wordTop+(r-159)/(628-159)*(layout.ground-layout.wordTop):layout.ground+(r-628)/(810-628)*(H-layout.ground);const a=amounts[i],v=a<0?c.map(x=>Math.round(x*(1+a))):mixColor(c,[255,255,255],a);return rgb(v)+' '+(clamp(y,0,H)/H*100).toFixed(2)+'%'});hero.style.background='linear-gradient(to bottom,'+stops.join(',')+')'}
+function gradient(c){hero.style.setProperty('--bike-paint',rgb(c));const amounts=[-.34,-.26,-.20,-.08,0,.08,.21,.36,.53,.66,.755,.82],rows=[0,70,120,200,248,300,380,450,530,610,700,810];const stops=rows.map((r,i)=>{const y=r<=159?r/159*layout.wordTop:r<=628?layout.wordTop+(r-159)/(628-159)*(layout.ground-layout.wordTop):layout.ground+(r-628)/(810-628)*(H-layout.ground);const a=amounts[i],v=a<0?c.map(x=>Math.round(x*(1+a))):mixColor(c,[255,255,255],a);return rgb(v)+' '+(clamp(y,0,H)/H*100).toFixed(2)+'%'});hero.style.background='linear-gradient(to bottom,'+stops.join(',')+')'}
 function layoutPage(){W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';const panel=document.querySelector('.specs').getBoundingClientRect(),panelTop=panel.top;const ratio=W/H;let tier=ratio<1.2?'tall':(H<=500||W<900?'short':'wide');let bikeW,bikeY,bikeX,step,wordTop,ground,arrowY,arrowD;
 if(tier==='wide'){const u=Math.min(W/1440,H/810),ox=W/2-720*u,oy=(H-810*u)/2;let room=panelTop-8-(oy+628*u);if(room<0)oy+=room;bikeW=762*u;bikeX=ox+710*u;bikeY=oy+427*u;step=776*u;wordTop=oy+159*u;ground=oy+628*u;arrowY=oy+433*u;arrowD=Math.max(28,36*u);hero.style.setProperty('--u',u)}
 else if(tier==='short'){const band=panelTop-46,u=Math.min(W/1440,(band-10)/478),ox=W/2-720*u,oy=46+(band-478*u)/2-150*u;bikeW=762*u;bikeX=ox+710*u;bikeY=oy+427*u;step=776*u;wordTop=oy+159*u;ground=oy+628*u;arrowY=oy+433*u;arrowD=Math.max(28,36*u);hero.style.setProperty('--u',u)}
@@ -154,7 +196,7 @@ surface.addEventListener('pointerup',e=>release(e,false));surface.addEventListen
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else schedule()});document.addEventListener('focusin',()=>clearTimeout(timer));document.addEventListener('focusout',()=>setTimeout(schedule,0));reduced.addEventListener?.('change',()=>{if(reduced.matches){stop();pos=Math.round(pos);draw()}else schedule()});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();gl=null});canvas.addEventListener('webglcontextrestored',()=>location.reload());
 async function loadImage(){for(const url of [webp,source]){try{const img=new Image();img.crossOrigin='anonymous';await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});return img}catch(e){}}throw Error('Motorcycle sheet failed to load')}
-async function start(){layoutPage();let fontPromise=document.fonts.load('450 100px "Albert Sans"').catch(()=>{});let imagePromise=loadImage().then(img=>{if(gl){try{initGL()}catch(e){gl=null}}processSheet(img);loaded=true;layoutPage()}).catch(()=>{loaded=true});await Promise.allSettled([fontPromise,imagePromise]);requestAnimationFrame(()=>{hero.classList.remove('pending');if(!reduced.matches){for(const el of [document.querySelector('.word'),canvas,document.querySelector('header'),document.getElementById('prev'),document.getElementById('next'),document.querySelector('.specs')])el.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:850,delay:el===document.querySelector('.word')?0:el===canvas?60:el===document.querySelector('header')?120:150,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}if(gl&&!reduced.matches)setTimeout(schedule,3000);else if(!gl)draw()})}
+async function start(){layoutPage();let fontPromise=document.fonts.load('450 100px "Albert Sans"').catch(()=>{});let imagePromise=loadImage().then(img=>{if(gl){try{initGL()}catch(e){gl=null}}processSheet(img);loaded=true;layoutPage()}).catch(()=>{loaded=true;const fallback=document.getElementById('fallbackBike');if(fallback)fallback.style.display='block';});await Promise.allSettled([fontPromise,imagePromise]);requestAnimationFrame(()=>{hero.classList.remove('pending');if(!reduced.matches){for(const el of [document.querySelector('.word'),canvas,document.querySelector('header'),document.getElementById('prev'),document.getElementById('next'),document.querySelector('.specs')])el.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:850,delay:el===document.querySelector('.word')?0:el===canvas?60:el===document.querySelector('header')?120:150,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})}if(gl&&!reduced.matches)setTimeout(schedule,3000);else if(!gl)draw()})}
 setTimeout(()=>hero.classList.remove('pending'),6000);start();
 })();
 </script>
