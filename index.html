@@ -1,182 +1,107 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#d8d9d7">
-<title>HALVENMOTOS — RIDE OUT</title>
-<meta name="description" content="HalvenMotos performance motorcycles. Choose your finish and ride out.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<html lang="en" class="js"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HalvenMotos | Ride Out</title><meta name="description" content="HalvenMotos superbikes in four satin pearl paints: magenta satin, deep sapphire, cocoa copper and violet pearl."><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin><link rel="preload" href="https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--paint:#b92e72;--paint-dark:#67143c;--ink:#17191c;--paper:#e5e5e2;--muted:#777b7c;--ease:cubic-bezier(.51,0,0,.98)}
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{font-family:"Albert Sans",Arial,sans-serif;background:var(--paper);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
-.stage{height:100svh;min-height:580px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 51% 49%,#fff 0%,#e8e9e7 42%,#cfd1d0 100%);transition:background 1.4s var(--ease)}
-.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 40%,rgba(0,0,0,.035));pointer-events:none;z-index:-1}
-#atmosphere{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.34}
-.grain{position:absolute;inset:0;opacity:.075;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");mix-blend-mode:multiply}
-.topbar{position:absolute;top:0;left:0;right:0;height:86px;padding:0 4.3vw;display:flex;align-items:center;justify-content:space-between;z-index:8}
-.brand{font-size:15px;font-weight:900;letter-spacing:.18em}.brand span{font-weight:500;letter-spacing:.24em}
-.nav{display:flex;gap:34px;align-items:center}.nav a{font-size:10px;letter-spacing:.16em;text-decoration:none;color:#34383a;font-weight:700}.menu{width:42px;height:42px;border:1px solid #8f9290;border-radius:50%;display:grid;place-items:center}.menu i,.menu i:before,.menu i:after{display:block;width:14px;height:1px;background:#222;position:relative}.menu i:before,.menu i:after{content:"";position:absolute;left:0}.menu i:before{top:-4px}.menu i:after{top:4px}
-.kicker{position:absolute;top:19%;left:4.4vw;z-index:2;font-size:10px;letter-spacing:.22em;font-weight:800;color:#626668}.kicker:after{content:"";display:inline-block;width:34px;height:1px;background:#737778;vertical-align:middle;margin-left:12px}
-.hero-title{position:absolute;top:27%;left:50%;transform:translateX(-50%);width:100%;text-align:center;white-space:nowrap;font-size:clamp(94px,18.5vw,290px);line-height:.78;letter-spacing:-.095em;font-weight:900;color:rgba(255,255,255,.86);z-index:1;pointer-events:none;text-shadow:0 2px 0 rgba(255,255,255,.25)}
-.hero-title span{display:block;margin-left:-.055em}
-.motorcycle-wrap{position:absolute;z-index:3;width:min(78vw,1120px);height:min(58vh,570px);left:50%;top:49%;transform:translate(-50%,-43%);display:grid;place-items:center;filter:drop-shadow(0 35px 24px rgba(20,22,24,.24));touch-action:pan-y;user-select:none}
-.motorcycle{width:100%;height:100%;overflow:visible;transition:transform 1.4s var(--ease);transform-origin:50% 58%}
-.stage.changing .motorcycle{transform:translateX(8px) scale(.975)}
-.bike-shadow{position:absolute;bottom:9%;left:16%;width:68%;height:7%;background:rgba(20,20,20,.23);filter:blur(20px);border-radius:50%;z-index:-1}
-.wheel{fill:#17191c;stroke:#090a0b;stroke-width:5}.tire-inner{fill:none;stroke:#4a4d4d;stroke-width:2}.rim{fill:none;stroke:#b7b9b7;stroke-width:5}.spokes{stroke:#9b9e9c;stroke-width:2}.hub{fill:#747a7b;stroke:#16191b;stroke-width:5}
-.paint{fill:var(--paint);transition:fill 1.2s var(--ease)}.paint-dark{fill:var(--paint-dark);transition:fill 1.2s var(--ease)}.metal{fill:#858b8d}.metal-light{fill:#c5c9c8}.black{fill:#191c1f}.glass{fill:#26323a;stroke:#a7b0b0;stroke-width:2}.highlight{fill:none;stroke:rgba(255,255,255,.78);stroke-width:4;stroke-linecap:round}.detail{fill:none;stroke:#111518;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.labelmark{fill:#f4f4ef;font-size:15px;font-weight:900;letter-spacing:2px}
-.bottom-left{position:absolute;left:4.4vw;bottom:8.5%;z-index:5}.eyebrow{font-size:9px;letter-spacing:.22em;font-weight:800;color:#777b7c;margin-bottom:9px}.model{font-size:clamp(25px,3vw,42px);font-weight:900;letter-spacing:-.055em;line-height:1}.model small{display:block;font-size:10px;letter-spacing:.2em;font-weight:600;margin-top:9px;color:#626769}
-.spec-card{position:absolute;right:4.4vw;bottom:7.8%;width:240px;padding:18px 20px;background:rgba(246,247,245,.78);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.72);z-index:5}
-.spec-head{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:800;letter-spacing:.16em;padding-bottom:13px;border-bottom:1px solid #c9ccca}.spec-head span:last-child{color:#858a8a;font-size:8px}
-.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 10px;padding-top:14px}.spec strong{display:block;font-size:17px;letter-spacing:-.04em}.spec span{font-size:8px;letter-spacing:.12em;color:#777c7d;font-weight:700}
-.paint-panel{position:absolute;left:50%;bottom:7.8%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:7;background:rgba(245,246,244,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);padding:10px 15px;border-radius:40px}
-.paint-label{font-size:8px;letter-spacing:.17em;font-weight:800;color:#656a6a;margin-right:5px}.swatch{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:transform .25s}.swatch[aria-pressed=true]{transform:scale(1.22);box-shadow:0 0 0 1px #17191c}.swatch[data-index="0"]{background:#b92e72}.swatch[data-index="1"]{background:#174f91}.swatch[data-index="2"]{background:#965638}.swatch[data-index="3"]{background:#7654b2}
-.controls{position:absolute;right:4.4vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:6}.arrow{width:43px;height:43px;border:1px solid rgba(50,55,55,.4);border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}.arrow:hover{background:#17191c;color:white}.arrow svg{width:15px;height:15px}
-.counter{position:absolute;left:4.4vw;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;font-size:9px;letter-spacing:.18em;font-weight:800;color:#656b6b;z-index:5}.counter b{font-size:14px;color:#17191c}.counter:after{content:"";height:54px;width:1px;background:#a9adab;margin-top:8px}
-.footer{position:absolute;left:4.4vw;right:4.4vw;bottom:2.4%;display:flex;justify-content:space-between;z-index:5;font-size:8px;letter-spacing:.16em;color:#737879;font-weight:700}.footer span:last-child{display:flex;gap:20px}
-.progress{position:absolute;left:0;bottom:0;height:3px;width:25%;background:var(--paint);z-index:9;transition:width 1.4s var(--ease),background 1.2s}
-@media(max-width:760px){.topbar{height:70px;padding:0 6vw}.brand{font-size:12px}.nav{gap:0}.nav a{display:none}.kicker{top:15%;left:6vw;font-size:8px}.hero-title{top:29%;font-size:21vw}.motorcycle-wrap{width:112vw;height:43vh;top:48%;left:47%}.bottom-left{left:6vw;bottom:18%}.model{font-size:28px}.spec-card{right:6vw;bottom:17%;width:150px;padding:12px}.spec-head{font-size:7px}.spec-grid{gap:8px;padding-top:10px}.spec strong{font-size:13px}.spec span{font-size:6px}.paint-panel{bottom:6%;gap:9px;padding:9px 12px}.paint-label{font-size:7px}.swatch{width:19px;height:19px}.controls{right:5vw;top:47%;gap:7px}.arrow{width:35px;height:35px}.counter{left:5vw;top:45%}.footer{left:6vw;right:6vw;bottom:1.7%;font-size:7px}.footer span:last-child{gap:9px}}
-@media(max-width:430px){.motorcycle-wrap{width:130vw;height:38vh;top:47%}.hero-title{top:31%;font-size:23vw}.spec-card{width:132px;bottom:18%}.bottom-left{bottom:18%}.model{font-size:23px}.paint-panel{bottom:7%}.paint-label{display:none}.footer span:last-child span:nth-child(2){display:none}}
-@media(max-height:650px) and (min-width:761px){.motorcycle-wrap{height:48vh;top:48%}.hero-title{top:25%;font-size:16vw}.spec-card,.bottom-left,.paint-panel{bottom:5%}.kicker{top:15%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<main class="stage" id="stage" aria-label="HalvenMotos superbike paint carousel">
-<canvas id="atmosphere" aria-hidden="true"></canvas><div class="grain"></div>
-<header class="topbar"><div class="brand">HALVEN<span>MOTOS</span></div><nav class="nav" aria-label="Main navigation"><a href="#machine">THE MACHINE</a><a href="#details">DETAILS</a><a href="#finishes">FINISHES</a></nav><button class="menu" aria-label="Menu"><i></i></button></header>
-<div class="kicker">ENGINEERED TO MOVE YOU</div>
-<h1 class="hero-title">RIDE <span>OUT</span></h1>
-<div class="counter"><b id="current">01</b><span>— 04</span></div>
-<div class="controls"><button class="arrow" id="prev" aria-label="Previous paint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18 9 12l6-6"/></svg></button><button class="arrow" id="next" aria-label="Next paint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 18 6-6-6-6"/></svg></button></div>
-<div class="motorcycle-wrap" id="machine" aria-label="Motorcycle illustration. Swipe to change paint.">
-<div class="bike-shadow"></div>
-<svg class="motorcycle" id="bike" viewBox="0 0 1100 560" role="img" aria-label="HalvenMotos sport motorcycle, side view">
-<defs>
-<linearGradient id="bodyGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
-<linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2f4f2"/><stop offset=".45" stop-color="#707779"/><stop offset="1" stop-color="#24292c"/></linearGradient>
-<radialGradient id="rimGrad"><stop offset="0" stop-color="#d6d9d7"/><stop offset=".72" stop-color="#777e80"/><stop offset="1" stop-color="#303638"/></radialGradient>
-</defs>
-<!-- rear wheel -->
-<circle class="wheel" cx="255" cy="390" r="116"/><circle class="tire-inner" cx="255" cy="390" r="99"/><circle class="rim" cx="255" cy="390" r="82"/><circle fill="url(#rimGrad)" cx="255" cy="390" r="16"/>
-<g class="spokes"><path d="M255 308V472M173 390H337M197 332l116 116M313 332 197 448M224 311l62 158M178 350l154 80M286 311l-62 158M178 430l154-80"/></g><circle class="hub" cx="255" cy="390" r="12"/>
-<!-- front wheel -->
-<circle class="wheel" cx="858" cy="390" r="116"/><circle class="tire-inner" cx="858" cy="390" r="99"/><circle class="rim" cx="858" cy="390" r="82"/><circle fill="url(#rimGrad)" cx="858" cy="390" r="16"/>
-<g class="spokes"><path d="M858 308V472M776 390H940M800 332l116 116M916 332 800 448M827 311l62 158M781 350l154 80M889 311l-62 158M781 430l154-80"/></g><circle class="hub" cx="858" cy="390" r="12"/>
-<!-- swingarm, frame and engine -->
-<path d="M255 390 485 330 650 390 858 390" fill="none" stroke="#343a3d" stroke-width="21" stroke-linecap="round"/>
-<path d="M445 300 595 282 690 365 520 392Z" fill="url(#metalGrad)" stroke="#1c2225" stroke-width="7"/>
-<path d="M475 312 616 306 663 363 520 370Z" fill="#333b3e"/>
-<path d="M501 319 594 315 620 347 521 356Z" fill="#9aa0a0"/>
-<path d="M535 326h67M540 338h70M546 350h66" stroke="#333a3d" stroke-width="5"/>
-<path d="M455 292 500 245 625 245 684 302" fill="none" stroke="#242a2d" stroke-width="15"/>
-<path d="M455 290 383 356M620 282 700 346" stroke="#b3b8b7" stroke-width="9"/>
-<!-- exhaust -->
-<path d="M555 365 682 405 768 407 785 390 686 378 598 341Z" fill="#727a7c" stroke="#202528" stroke-width="7"/>
-<path d="m680 389 88 11 20-9-90-13" fill="#c5c9c7"/>
-<!-- front fork -->
-<path d="M747 194 843 384" stroke="#22282b" stroke-width="23" stroke-linecap="round"/><path d="M765 196 860 382" stroke="#c2c7c6" stroke-width="8" stroke-linecap="round"/>
-<path d="M720 180 786 169 819 207 767 231Z" fill="#252b2e"/>
-<!-- rear subframe -->
-<path d="M426 247 337 218 283 261 302 282 397 275 479 304Z" fill="#242a2d" stroke="#111" stroke-width="7"/>
-<path d="M348 215 410 188 496 205 526 242 450 256Z" fill="#1b2023"/>
-<!-- seat -->
-<path d="M394 190Q445 165 509 191L568 221 509 245 414 231 371 223Z" fill="#171b1e" stroke="#080a0b" stroke-width="7"/>
-<path d="M411 198q53-18 91 2" fill="none" stroke="#697174" stroke-width="4"/>
-<!-- tank / upper fairing -->
-<path class="paint-dark" d="M485 205Q514 153 595 139L699 148 765 198 739 253 649 275 570 250 510 264 463 242Z"/>
-<path class="paint" d="M505 203Q527 164 600 153L692 160 744 198 714 230 644 253 568 235 520 249 481 231Z"/>
-<path fill="url(#bodyGlow)" d="M505 203Q527 164 600 153L692 160 744 198 714 230 644 253 568 235 520 249 481 231Z"/>
-<path class="highlight" d="M535 190Q595 155 685 171"/>
-<path d="M588 160 634 167 657 194 611 205 566 192Z" fill="#20272a"/>
-<path d="M598 164 635 170 645 184 608 190Z" fill="#4c5a60"/>
-<!-- front fairing -->
-<path class="paint" d="M685 164Q742 145 796 179L831 226 803 283 749 310 701 279 720 238 680 216Z"/>
-<path class="paint-dark" d="m721 238 83 11-23 59-56-26-25-31Z"/>
-<path fill="url(#bodyGlow)" d="M685 164Q742 145 796 179L831 226 803 283 749 310 701 279 720 238 680 216Z"/>
-<path class="glass" d="M723 158Q764 115 801 149L819 186 785 179 751 194Z"/>
-<path d="M751 197 810 202 826 222 782 222Z" fill="#e9eeec" stroke="#252b2d" stroke-width="5"/>
-<path d="m783 205 29 5-15 7-23-3Z" fill="#fff"/>
-<!-- lower side fairing -->
-<path class="paint" d="M481 246 569 239 644 264 710 278 687 343 621 366 523 346 468 303Z"/>
-<path class="paint-dark" d="m522 263 97 4 75 28-47 47-95-13-46-42Z"/>
-<path fill="url(#bodyGlow)" d="M481 246 569 239 644 264 710 278 687 343 621 366 523 346 468 303Z"/>
-<path d="m500 272 74 7 45 32-88-10Z" fill="#f4f4f0" opacity=".9"/>
-<path d="m523 328 107 15 41-29-15 48-102-8Z" fill="#242a2d"/>
-<path d="m646 266 42 14-25 57-35-13Z" fill="#d8ddda"/>
-<!-- tail fairing -->
-<path class="paint" d="m322 221 72-40 58 17-27 50-81 28-48-16Z"/>
-<path class="paint-dark" d="m320 239 72-31 36 11-36 43-64 13Z"/>
-<path d="m332 217 57-25 28 6-52 27Z" fill="#fff" opacity=".45"/>
-<!-- radiator and controls -->
-<path d="M690 291 727 300 703 359 673 352Z" fill="#252c2f" stroke="#111" stroke-width="5"/>
-<path d="m696 302 20 4-18 41-16-5Z" fill="#9ba1a0"/>
-<path d="m705 145 54-26 30 6-27 18Z" fill="#171c1f"/>
-<path d="m775 129 53 4 9 8-60 4Z" fill="#262d30"/>
-<path d="m822 142 42 3 18 16-38 4Z" fill="#202629"/>
-<!-- brake discs -->
-<circle cx="858" cy="390" r="49" fill="none" stroke="#aeb4b2" stroke-width="7"/><circle cx="858" cy="390" r="36" fill="none" stroke="#737a7b" stroke-width="3"/>
-<circle cx="255" cy="390" r="47" fill="none" stroke="#aeb4b2" stroke-width="6"/>
-<!-- decals and small details -->
-<text class="labelmark" x="548" y="228" transform="rotate(-5 548 228)">HALVEN</text>
-<path d="M485 246 458 273 432 273" stroke="#d4d8d6" stroke-width="5" fill="none"/>
-<path d="M785 282 817 293 842 352" stroke="#242a2d" stroke-width="8" fill="none"/>
-<path d="M272 272 309 241M282 280 318 250" stroke="#d1d5d3" stroke-width="5"/>
-<path d="M846 260 878 274" stroke="#171b1d" stroke-width="9"/>
-</svg>
-</div>
-<div class="bottom-left"><div class="eyebrow">01 / THE COLLECTION</div><div class="model" id="modelName">V4 R — SATIN ROSE<small>PURE PERFORMANCE. NO COMPROMISE.</small></div></div>
-<section class="spec-card" id="details" aria-label="Bike specifications"><div class="spec-head"><span>BIKE SPEC DETAILS</span><span>V4 / SERIES 01</span></div><div class="spec-grid"><div class="spec"><strong>310 km</strong><span>RANGE</span></div><div class="spec"><strong>299 km/h</strong><span>TOP SPEED</span></div><div class="spec"><strong>2.9 sec</strong><span>0–100 KM/H</span></div><div class="spec"><strong>1200 cc</strong><span>V4 ENGINE</span></div><div class="spec"><strong>2</strong><span>SEATS</span></div><div class="spec"><strong>6-speed</strong><span>GEARBOX</span></div></div></section>
-<div class="paint-panel" id="finishes"><span class="paint-label">SELECT FINISH</span><button class="swatch" data-index="0" aria-label="Satin rose paint" aria-pressed="true"></button><button class="swatch" data-index="1" aria-label="Deep sapphire paint" aria-pressed="false"></button><button class="swatch" data-index="2" aria-label="Cocoa copper paint" aria-pressed="false"></button><button class="swatch" data-index="3" aria-label="Violet pearl paint" aria-pressed="false"></button></div>
-<footer class="footer"><span>HALVENMOTOS® — BUILT FOR THE BOLD</span><span><span>DESIGN / ENGINEERING</span><span>SCROLL LESS. RIDE MORE.</span></span></footer><div class="progress" id="progress"></div>
-</main>
+@font-face{font-family:"Albert Sans";src:url("https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2") format("woff2");font-weight:400 600;font-display:swap}
+:root{--ink:#1d222b;--muted:#4b4f57;--panel:rgba(246,246,246,.94);--u:1px}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden}body{font-family:"Albert Sans",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-size-adjust:100%;background:#782956}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid white;outline-offset:3px}svg{display:block}
+.hero{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#782956}
+.dots{position:absolute;z-index:0;top:0;left:0;width:100%;height:260px;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.29) 0 1.15px,transparent 1.75px);background-size:45.4px 41px;background-position:center 10px;-webkit-mask-image:linear-gradient(#000 25%,transparent 100%);mask-image:linear-gradient(#000 25%,transparent 100%)}
+.word{position:absolute;z-index:1;left:50%;top:159px;width:min(94.24vw,1357px);height:198.5px;transform:translateX(-50%);pointer-events:none;user-select:none;white-space:nowrap;color:#fff;font-size:clamp(90px,19.65vw,283px);font-weight:450;line-height:.9;letter-spacing:-.065em;display:flex;align-items:flex-end;justify-content:space-between}
+#bikeCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.drag-surface{position:absolute;inset:0;z-index:3;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.drag-surface.dragging{cursor:grabbing}
+.header{position:absolute;z-index:4;top:0;left:0;width:100%;height:72px;pointer-events:none;color:#fff}
+.menu{position:absolute;left:calc(31.5 * var(--u));top:calc(15.5 * var(--u));width:max(30px,calc(40 * var(--u)));height:max(30px,calc(40 * var(--u)));border-radius:50%;background:#fff;color:#1d222b;display:grid;place-items:center;pointer-events:auto}.menu svg{width:12px;height:10px}
+.logo{position:absolute;left:50%;top:calc(35.8 * var(--u));transform:translate(-50%,-50%);margin-left:calc(-1.5 * var(--u));font-size:max(15px,calc(22.2 * var(--u)));font-weight:400;letter-spacing:.032em;line-height:1;color:#fff;white-space:nowrap}.logo sup{font-size:.72em;line-height:0;vertical-align:.38em;letter-spacing:0}
+.contact{position:absolute;right:calc(40 * var(--u));top:calc(17 * var(--u));width:max(92px,calc(127 * var(--u)));height:max(28px,calc(39 * var(--u)));border-radius:99px;background:#fff;color:#1d222b;font-size:max(11px,calc(12.6 * var(--u)));font-weight:540;letter-spacing:.024em;pointer-events:auto}
+.arrows{position:absolute;z-index:5;inset:0;pointer-events:none}.arrow{position:absolute;top:var(--arrowY);left:var(--arrowX);width:var(--arrowD);height:var(--arrowD);border-radius:50%;background:#ffe100;color:#16140a;display:grid;place-items:center;transform:translate(-50%,-50%);pointer-events:auto}.arrow:before{content:"";position:absolute;inset:-6px}.arrow svg{width:40%;height:40%;fill:none;stroke:currentColor;stroke-width:1.7}
+.specs{position:absolute;z-index:4;left:50%;bottom:calc(29 * var(--u));transform:translateX(-50%);width:min(calc(100% - 48px),max(calc(1313 * var(--u)),880px));background:var(--panel);border-radius:max(12px,calc(17 * var(--u)));padding:calc(16 * var(--u)) calc(29 * var(--u)) calc(13.5 * var(--u)) calc(32 * var(--u));color:var(--ink);backdrop-filter:blur(14px)}
+.spec-head{height:max(24px,calc(30 * var(--u)));display:flex;align-items:center;justify-content:space-between;gap:12px}.spec-head h2{font-size:max(13px,calc(18 * var(--u)));font-weight:435;letter-spacing:-.013em;line-height:1}.view{height:max(24px,calc(30 * var(--u)));width:max(100px,calc(135 * var(--u)));background:white;border-radius:99px;box-shadow:0 2px 8px rgba(20,20,30,.07);font-size:max(11px,calc(12.5 * var(--u)));font-weight:530;letter-spacing:.006em;white-space:nowrap}
+.spec-list{list-style:none;display:grid;grid-template-columns:minmax(max-content,186fr) minmax(max-content,223fr) minmax(max-content,223fr) minmax(max-content,212fr) minmax(max-content,229fr) minmax(max-content,176fr);margin-top:calc(20 * var(--u))}
+.spec-item{position:relative;display:grid;grid-template-columns:max-content max-content;align-items:center;column-gap:calc(15 * var(--u));padding:calc(2 * var(--u)) calc(6 * var(--u)) calc(2 * var(--u)) calc(47 * var(--u));min-width:0}.spec-item:not(:first-child):before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(29,34,43,.11)}.spec-item:first-child{padding-left:calc(3 * var(--u))}
+.spec-icon{width:max(15px,calc(18 * var(--u)));height:auto;color:#1d222b}.spec-copy{display:block;line-height:1.2;white-space:nowrap}.spec-label{display:block;color:var(--muted);font-size:max(11px,calc(12.9 * var(--u)));font-weight:400;letter-spacing:-.02em}.spec-value{display:block;margin-top:calc(7.5 * var(--u));font-size:max(11.5px,calc(14.5 * var(--u)));font-weight:560;letter-spacing:.008em}
+.status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pending .word,.pending #bikeCanvas,.pending .header,.pending .arrows,.pending .specs{opacity:0}
+.reveal .word,.reveal #bikeCanvas,.reveal .header,.reveal .arrows,.reveal .specs{animation:appear .85s cubic-bezier(.22,1,.36,1) both}
+.reveal #bikeCanvas{animation-delay:.06s}.reveal .header{animation-delay:.12s}.reveal .arrows,.reveal .specs{animation-delay:.15s}
+@keyframes appear{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.hero.cols-3 .spec-list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.hero.cols-3 .spec-item:nth-child(3n+1):before{display:none}.hero.cols-3 .spec-item{padding-left:12px}
+.hero.tall .header,.hero.short .header{height:56px}.hero.tall .menu{left:16px;top:13px;width:34px;height:34px}.hero.tall .logo{top:30px;font-size:17px}.hero.tall .contact{right:16px;top:14px;width:98px;height:32px;font-size:11.5px}
+.hero.short .menu{left:14px;top:9px;width:32px;height:32px}.hero.short .logo{top:25px;font-size:16px}.hero.short .contact{right:14px;top:10px;width:98px;height:30px;font-size:11.5px}
+.hero.tall .specs{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 20px);max-width:780px;padding:10px 12px 11px;border-radius:14px}.hero.tall .spec-head{height:30px}.hero.tall .spec-head h2{font-size:15px}.hero.tall .view{width:108px;height:28px;font-size:11.5px}.hero.tall .spec-list{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:7px;row-gap:7px}.hero.tall .spec-item{padding:1px 2px 1px 12px;column-gap:8px}.hero.tall .spec-item:nth-child(2n+1):before{display:none}.hero.tall .spec-icon{width:16px}.hero.tall .spec-label{font-size:11.5px;letter-spacing:0}.hero.tall .spec-value{font-size:13px;margin-top:2px}
+.hero.tall.cols-3 .spec-list{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.hero.tall.cols-3 .spec-item{padding-left:8px}.hero.tall.cols-3 .spec-item:nth-child(2n+1):before{display:block}.hero.tall.cols-3 .spec-item:nth-child(3n+1):before{display:none}
+.hero.tall.narrow .logo{font-size:14px;letter-spacing:.01em}.hero.tall.narrow .spec-label{font-size:11px}.hero.tall.narrow .spec-item{padding-left:8px;column-gap:6px}
+.hero.tall.roomy .specs{padding:16px 15px 18px;border-radius:17px}.hero.tall.roomy .spec-list{margin-top:14px;row-gap:16px}.hero.tall.roomy .spec-label{font-size:12.5px}.hero.tall.roomy .spec-value{font-size:14.5px;margin-top:3px}
+.hero.tall.tablet .menu{left:24px;top:20px;width:46px;height:46px}.hero.tall.tablet .logo{top:43px;font-size:25px}.hero.tall.tablet .contact{right:24px;top:21px;width:134px;height:44px;font-size:14.5px}.hero.tall.tablet .specs{bottom:24px;width:calc(100% - 40px);max-width:960px;padding:24px 26px 28px;border-radius:22px}.hero.tall.tablet .spec-head{height:42px}.hero.tall.tablet .spec-head h2{font-size:23px}.hero.tall.tablet .view{width:146px;height:42px;font-size:14.5px}.hero.tall.tablet .spec-list{margin-top:24px;row-gap:28px}.hero.tall.tablet .spec-item{padding-left:20px;column-gap:12px}.hero.tall.tablet .spec-icon{width:22px}.hero.tall.tablet .spec-label{font-size:15px}.hero.tall.tablet .spec-value{font-size:18px;margin-top:5px}
+.hero.short .specs{bottom:8px;width:min(calc(100% - 20px),960px);padding:6px 10px 7px;border-radius:12px}.hero.short .spec-head{height:26px}.hero.short .spec-head h2{font-size:13px}.hero.short .view{width:100px;height:24px;font-size:11px}.hero.short .spec-list{grid-template-columns:repeat(6,minmax(max-content,1fr));margin-top:4px}.hero.short .spec-item{padding:1px 4px 1px 9px;column-gap:6px}.hero.short .spec-icon{width:15px}.hero.short .spec-label{font-size:11px}.hero.short .spec-value{font-size:11.5px;margin-top:1px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style><script>document.documentElement.classList.add("js")</script></head><body>
+<main class="hero pending" id="hero" aria-roledescription="carousel" aria-label="HalvenMotos paint colours">
+<div class="dots" id="dots" aria-hidden="true"></div><h1 class="word" id="word" aria-label="Ride out"><span>RIDE</span><span style="width:.19em"></span><span>OUT</span></h1>
+<canvas id="bikeCanvas" aria-hidden="true"></canvas><div class="drag-surface" id="dragSurface" aria-hidden="true"></div>
+<header class="header"><button class="menu" aria-label="Menu"><svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1.2h12M0 5h12M0 8.8h12"/></svg></button><p class="logo">HalvenMotos<sup>®</sup></p><button class="contact">Contact Now</button></header>
+<div class="arrows"><button class="arrow" id="previous" aria-label="Previous colour"><svg viewBox="0 0 16 16"><path d="M15 8H1.6M7 2.4 1.4 8 7 13.6"/></svg></button><button class="arrow" id="next" aria-label="Next colour"><svg viewBox="0 0 16 16"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg></button></div>
+<section class="specs" aria-labelledby="specTitle"><div class="spec-head"><h2 id="specTitle">Bike Spec Details</h2><button class="view">View Full Specs</button></div><ul class="spec-list">
+<li class="spec-item"><svg class="spec-icon" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20.5S2 13.4 2 8.6a8 8 0 0 1 16 0c0 4.8-8 11.9-8 11.9z"/><path d="M10 13.6s-4.2-2.2-4.2-5.2a4.2 4.2 0 0 1 8.4 0c0 3-4.2 5.2-4.2 5.2z"/><circle cx="10" cy="8.5" r=".9"/></svg><span class="spec-copy"><span class="spec-label">Range (per tank)</span><span class="spec-value">310 km</span></span></li>
+<li class="spec-item"><svg class="spec-icon" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M10 11.5V2.8a8.7 8.7 0 1 1-6.6 3z"/></svg><span class="spec-copy"><span class="spec-label">Top Speed</span><span class="spec-value">299 km/h</span></span></li>
+<li class="spec-item"><svg class="spec-icon" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M7.2 2h7.3l-2.4 6.6h5.2L6.8 20.4l2.1-7.8H3.3z"/></svg><span class="spec-copy"><span class="spec-label">Acceleration</span><span class="spec-value">2.9 seconds</span></span></li>
+<li class="spec-item"><svg class="spec-icon" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="10" cy="11" r="2"/><path d="M10 9C6 7 6.2 2.6 9.4 2.4c3.4-.2 3.5 4 .6 6.6zM12 11c2-4 6.4-3.8 6.6-.6.2 3.4-4 3.5-6.6.6zM10 13c4 2 3.8 6.4.6 6.6-3.4.2-3.5-4-.6-6.6zM8 11c-2 4-6.4 3.8-6.6.6C1.2 8.2 5.4 8.1 8 11z"/></svg><span class="spec-copy"><span class="spec-label">Cooling</span><span class="spec-value">Liquid</span></span></li>
+<li class="spec-item"><svg class="spec-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.55"><path d="m8.6 14.4-6-7.3 4.6-3.8 3.8 4.6 3.8-4.6 4.6 3.8-6 7.3M4.5 9.4l4.6-3.8M17.5 9.4l-4.6-3.8"/><circle cx="11" cy="15.8" r="3.6"/><circle cx="11" cy="15.8" r=".9"/></svg><span class="spec-copy"><span class="spec-label">Engine Layout</span><span class="spec-value">1200 cc V4</span></span></li>
+<li class="spec-item"><svg class="spec-icon" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M5.4 12.2V5.6A3.6 3.6 0 0 1 9 2h2a3.6 3.6 0 0 1 3.6 3.6v6.6"/><path d="M5.4 12.2h9.2l2 3.2a1.5 1.5 0 0 1-1.3 2.3H4.7a1.5 1.5 0 0 1-1.3-2.3zM7.4 17.7v2.6M12.6 17.7v2.6"/></svg><span class="spec-copy"><span class="spec-label">Seat Capacity</span><span class="spec-value">2 seats</span></span></li>
+</ul></section><p class="status" id="status" aria-live="polite"></p></main>
 <script>
-(()=> {
-const paints=[
- {name:"V4 R — SATIN ROSE",color:"#b92e72",dark:"#67143c",bg:"radial-gradient(ellipse at 51% 49%,#fff 0%,#e8e3e5 42%,#d5cbd0 100%)"},
- {name:"V4 R — DEEP SAPPHIRE",color:"#245b9a",dark:"#102c50",bg:"radial-gradient(ellipse at 51% 49%,#fff 0%,#e2e7eb 42%,#c8d1d9 100%)"},
- {name:"V4 R — COCOA COPPER",color:"#a76543",dark:"#583321",bg:"radial-gradient(ellipse at 51% 49%,#fff 0%,#e9e3df 42%,#d6c9c0 100%)"},
- {name:"V4 R — VIOLET PEARL",color:"#8060b9",dark:"#3e2a70",bg:"radial-gradient(ellipse at 51% 49%,#fff 0%,#e7e3ec 42%,#d1c9df 100%)"}
-];
-const root=document.documentElement,stage=document.getElementById("stage"),name=document.getElementById("modelName"),current=document.getElementById("current"),progress=document.getElementById("progress"),swatches=[...document.querySelectorAll(".swatch")],bike=document.getElementById("bike");
-let index=0,locked=false,queue=0,startX=0,lastX=0,dragging=false,autoTimer=null,progressStart=0;
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function setPaint(n){
- n=(n+paints.length)%paints.length;
- if(locked){queue+=n>index?1:-1;return}
- if(n===index)return;
- locked=true;stage.classList.add("changing");
- index=n;const p=paints[index];
- root.style.setProperty("--paint",p.color);root.style.setProperty("--paint-dark",p.dark);stage.style.background=p.bg;
- name.firstChild.textContent=p.name;current.textContent=String(index+1).padStart(2,"0");progress.style.width=((index+1)*25)+"%";progress.style.background=p.color;
- swatches.forEach((s,i)=>s.setAttribute("aria-pressed",String(i===index)));
- bike.setAttribute("aria-label","HalvenMotos sport motorcycle in "+p.name);
- setTimeout(()=>{stage.classList.remove("changing");locked=false;if(queue){const q=queue;queue=0;setPaint(index+(q>0?1:-1))}},reduce?20:1400);
-}
-document.getElementById("prev").addEventListener("click",()=>{setPaint(index-1);resetAutoplay()});
-document.getElementById("next").addEventListener("click",()=>{setPaint(index+1);resetAutoplay()});
-swatches.forEach((s,i)=>s.addEventListener("click",()=>{setPaint(i);resetAutoplay()}));
-function resetAutoplay(){clearInterval(autoTimer);if(!reduce)autoTimer=setInterval(()=>setPaint(index+1),2000)}
-const wrap=document.querySelector(".motorcycle-wrap");
-wrap.addEventListener("pointerdown",e=>{dragging=true;startX=lastX=e.clientX;wrap.setPointerCapture(e.pointerId)});
-wrap.addEventListener("pointermove",e=>{if(!dragging)return;lastX=e.clientX});
-wrap.addEventListener("pointerup",()=>{if(!dragging)return;dragging=false;const dx=lastX-startX;if(Math.abs(dx)>42){setPaint(index+(dx<0?1:-1));resetAutoplay()}});
-wrap.addEventListener("pointercancel",()=>dragging=false);
-window.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){setPaint(index+1);resetAutoplay()}if(e.key==="ArrowLeft"){setPaint(index-1);resetAutoplay()}});
-const canvas=document.getElementById("atmosphere"),gl=canvas.getContext("webgl",{alpha:true,antialias:false});
-function resize(){const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";if(gl)gl.viewport(0,0,canvas.width,canvas.height);else{const c=canvas.getContext("2d");if(c){const g=c.createRadialGradient(canvas.width*.52,canvas.height*.48,10,canvas.width*.52,canvas.height*.48,Math.max(canvas.width,canvas.height)*.7);g.addColorStop(0,"rgba(255,255,255,.2)");g.addColorStop(1,"rgba(30,35,38,.08)");c.fillStyle=g;c.fillRect(0,0,canvas.width,canvas.height)}}}
-if(gl){
- const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
- const fs="precision mediump float;uniform vec2 r;void main(){vec2 uv=gl_FragCoord.xy/r;float d=length((uv-vec2(.52,.49))*vec2(1.,.8));float v=smoothstep(.85,.12,d);gl_FragColor=vec4(vec3(.8,.83,.82),.12*v);}";
- const shader=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
- const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);
- if(gl.getProgramParameter(program,gl.LINK_STATUS)){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.useProgram(program);const loc=gl.getAttribLocation(program,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);const rloc=gl.getUniformLocation(program,"r");const draw=()=>{gl.useProgram(program);gl.uniform2f(rloc,canvas.width,canvas.height);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(draw)};new ResizeObserver(resize).observe(stage);resize();draw()}else{new ResizeObserver(resize).observe(stage);resize()}
-}else{new ResizeObserver(resize).observe(stage);resize()}
-progress.style.width="25%";resetAutoplay();
+(()=>{"use strict";
+const hero=document.getElementById("hero"),canvas=document.getElementById("bikeCanvas"),gl=canvas.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false}),drag=document.getElementById("dragSurface"),prev=document.getElementById("previous"),next=document.getElementById("next"),status=document.getElementById("status"),reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const PNG="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261122_131809_0c1477f1-f13a-4b07-84e4-6ad1f33c15c5.png",WEBP="https://images.higgs.ai/?default=1&output=webp&url="+encodeURIComponent(PNG)+"&w=3840&q=85";
+const paints=[["Magenta satin","#782956"],["Deep sapphire","#033878"],["Cocoa copper","#593429"],["Violet pearl","#5b44a7"]];
+const boxes=[[92,122,1749,992],[1972,121,3636,996],[91,1113,1748,1992],[1970,1111,3636,1991]];
+const marks=[[[1041,265.5,1120,294.5,7.5],[1053,255,1109,275.5,3.6]],[[2921,266,3002,294.5,7.5],[2940,257.5,2984,275,3.6]],[[1035,1258.5,1118,1288.5,7.5],[1058,1249.5,1114,1271.5,3.6]],[[2921,1260.5,3002,1289,7.5],[2939,1252,2995,1272.5,3.6]]];
+let W=innerWidth,H=innerHeight,L={},pos=0,move=null,queued=0,raf=0,autoplay=0,images=[],textures=[],ready=false,glLost=false,dragState=null,trail=[],paused=false;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mod=(n,m)=>(n%m+m)%m;
+function ease(x){let lo=0,hi=1,t=x;for(let i=0;i<24;i++){const z=1-t,b=3*z*z*t*.51+t*t*t;if(b<x)lo=t;else hi=t;t=(lo+hi)/2}return 3*(1-t)*(1-t)*t*0+3*(1-t)*t*t*.98+t*t*t}
+function invEase(y){let lo=0,hi=1;for(let i=0;i<24;i++){let m=(lo+hi)/2;if(ease(m)<y)lo=m;else hi=m}return(lo+hi)/2}
+function rgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}function mix(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
+function colorAt(p){let i=Math.floor(p),a=rgb(paints[mod(i,4)][1]),b=rgb(paints[mod(i+1,4)][1]);return mix(a,b,p-i)}
+function background(p){const c=colorAt(p),st=[[-.34,0],[-.26,70],[-.20,120],[-.08,200],[0,248],[.08,300],[.21,380],[.36,450],[.53,530],[.66,610],[.755,700],[.82,810]],hex=a=>"#"+a.map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,"0")).join("");const top=L.wordTop||H*.2,ground=L.ground||H*.78;const css=st.map(([t,row])=>{let col=t<0?c.map(v=>v*(1+t)):mix(c,[255,255,255],t),y=row<=159?row/159*top:row<=628?top+(row-159)/469*(ground-top):ground+(row-628)/182*(H-ground);return hex(col)+" "+clamp(y,0,H).toFixed(1)+"px"});hero.style.background="linear-gradient(to bottom,"+css.join(",")+")"}
+function layout(){W=hero.clientWidth;H=hero.clientHeight;let ratio=W/H,tall=ratio<1.2,short=!tall&&(H<=500||W<900),tier=tall?"tall":short?"short":"wide";hero.classList.remove("tall","short","wide","cols-3","narrow","roomy","tablet");hero.classList.add(tier);if((tall&&W>=560)||(short&&W<840))hero.classList.add("cols-3");if(tall&&W<360)hero.classList.add("narrow");if(tall&&W<560&&H>=720)hero.classList.add("roomy");if(tall&&W>=580&&H>=900)hero.classList.add("tablet");let panelTop=hero.querySelector(".specs").getBoundingClientRect().top,u=1,ox=0,oy=0,bw,by,ground,step,wordTop,cap,d,ay,ax1,ax2;
+if(tier==="wide"){u=Math.min(W/1440,H/810);ox=W/2-720*u;oy=(H-810*u)/2;let room=panelTop-8-(oy+628*u);if(room<0)oy+=room;bw=762*u;by=oy+427*u;ground=oy+628*u;step=776*u;wordTop=oy+159*u;cap=198.5*u;d=Math.max(28,36*u);ay=oy+433*u;ax1=ox+229*u;ax2=ox+1197.5*u}
+else if(short){let band=panelTop-46;u=Math.min(W/1440,(band-10)/478);ox=W/2-720*u;oy=46+(band-478*u)/2-150*u;bw=762*u;by=oy+427*u;ground=oy+628*u;step=776*u;wordTop=oy+159*u;cap=198.5*u;d=Math.max(28,36*u);ay=ground+12+d/2;ax1=W/2-.85*d;ax2=W/2+.85*d}
+else{let nav=hero.classList.contains("tablet")?84:58,band=panelTop-nav,wk=(W-14)/1357,baseW=.92*W,overlap=.34*198.5*wk,bh=.527*baseW,gap=12+(hero.classList.contains("tablet")?54:H>=720?44:38),k=Math.min(1,(band-16-gap)/(overlap+bh));wordTop=nav+(band-(overlap+bh)*k-gap)/2;cap=198.5*wk*k;bw=baseW*k;by=wordTop+overlap*k+bh*k/2;ground=wordTop+(overlap+bh)*k;step=W/2-.022*W+(bw*.596774)/2;d=hero.classList.contains("tablet")?54:H>=720?44:38;ay=ground+12+d/2;ax1=W/2-.85*d;ax2=W/2+.85*d}
+L={tier,u,ox,oy,bikeW:bw,bikeY:by,ground,step,wordTop,cap,d,ay,ax1,ax2};hero.style.setProperty("--u",u+"px");hero.style.setProperty("--arrowD",d+"px");for(const [el,x]of[[prev,ax1],[next,ax2]]){el.style.setProperty("--arrowX",x+"px");el.style.setProperty("--arrowY",ay+"px")}
+let word=document.getElementById("word");word.style.top=wordTop+"px";word.style.height=cap+"px";word.style.width=(tier==="tall"?W-14:1357*u)+"px";word.style.fontSize=cap*1.42+"px";let dots=document.getElementById("dots"),s=bw/762,tw=Math.max(22,45.4*s),th=Math.max(20,41*s);dots.style.height=(wordTop+.75*cap)+"px";dots.style.backgroundSize=tw+"px "+th+"px";dots.style.backgroundPosition=((W/2-tw/2)%tw)+"px "+(31*s-th/2)+"px";
+canvas.width=Math.round(W*Math.min(devicePixelRatio||1,2));canvas.height=Math.round(H*Math.min(devicePixelRatio||1,2));canvas.style.width=W+"px";canvas.style.height=H+"px";if(gl)gl.viewport(0,0,canvas.width,canvas.height);background(pos);draw()}
+function loadImage(src){return new Promise((ok,no)=>{let im=new Image();im.crossOrigin="anonymous";im.onload=()=>ok(im);im.onerror=no;im.src=src})}
+function bilinear(a,w,h,x,y){x=clamp(x,0,w-1);y=clamp(y,0,h-1);let x0=x|0,y0=y|0,x1=Math.min(w-1,x0+1),y1=Math.min(h-1,y0+1),fx=x-x0,fy=y-y0,o=[0,0,0];for(let c=0;c<3;c++){let p=a[(y0*w+x0)*4+c]*(1-fx)+a[(y0*w+x1)*4+c]*fx,q=a[(y1*w+x0)*4+c]*(1-fx)+a[(y1*w+x1)*4+c]*fx;o[c]=p*(1-fy)+q*fy}return o}
+function makeTexture(sheet,n){let b=boxes[n],scale=sheet.width/3840,x=Math.round(b[0]*scale),y=Math.round(b[1]*scale),w=Math.round((b[2]-b[0])*scale),h=Math.round((b[3]-b[1])*scale),c=document.createElement("canvas");c.width=w;c.height=h;let q=c.getContext("2d",{willReadFrequently:true});q.drawImage(sheet,x,y,w,h,0,0,w,h);let im=q.getImageData(0,0,w,h),d=im.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]<8?0:Math.min(255,(d[i]-6)*255/236);
+for(let mark of marks[n]){let [x0,y0,x1,y1,half0]=mark,ax=x0*scale-x,ay=y0*scale-y,bx=x1*scale-x,by=y1*scale-y,dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy,ny=ux,half=half0*scale,copy=new Uint8ClampedArray(d);for(let py=Math.max(0,Math.floor(Math.min(ay,by)-18*scale));py<Math.min(h,Math.ceil(Math.max(ay,by)+18*scale));py++)for(let px=Math.max(0,Math.floor(Math.min(ax,bx)-18*scale));px<Math.min(w,Math.ceil(Math.max(ax,bx)+18*scale));px++){let along=(px-ax)*ux+(py-ay)*uy,dist=(px-ax)*nx+(py-ay)*ny,out=Math.max(-3*scale-along,along-len-3*scale,0),wt=clamp((half+1.5*scale-Math.abs(dist))/(2.5*scale),0,1)*Math.max(0,1-out/(4*scale));if(!wt)continue;let cx=ax+ux*along,cy=ay+uy*along,up=[0,0,0],dn=[0,0,0];for(let z of[-3,0,3]){let a=bilinear(copy,w,h,cx+nx*(half+2*scale)+ux*z*scale,cy+ny*(half+2*scale)+uy*z*scale),b=bilinear(copy,w,h,cx-nx*(half+2*scale)+ux*z*scale,cy-ny*(half+2*scale)+uy*z*scale);for(let k=0;k<3;k++){up[k]+=a[k]/3;dn[k]+=b[k]/3}}let f=clamp((dist+half)/(2*half),0,1),i=(py*w+px)*4;for(let k=0;k<3;k++)d[i+k]=d[i+k]*(1-wt)+(up[k]*(1-f)+dn[k]*f)*wt}}
+q.putImageData(im,0,0);let out=document.createElement("canvas");out.width=2048;out.height=1024;let o=out.getContext("2d");function shadow(cx,cy,rx,ry,A){let g=o.createRadialGradient(cx,cy,0,cx,cy,rx);g.addColorStop(0,"rgba(10,7,10,"+A+")");g.addColorStop(.45,"rgba(10,7,10,"+A*.55+")");g.addColorStop(1,"rgba(10,7,10,0)");o.save();o.translate(cx,cy);o.scale(1,ry/rx);o.fillStyle=g;o.beginPath();o.arc(0,0,rx,0,Math.PI*2);o.fill();o.restore()}shadow(1024,954,1010,58,.30);shadow(1024,956,720,34,.26);shadow(134+.158*1780,957,300,26,.85);shadow(134+.843*1780,957,300,26,.85);let dh=sh*1780/sw;o.imageSmoothingEnabled=true;o.imageSmoothingQuality="high";o.drawImage(c,134,960-dh,1780,dh);return out}
+const vs='attribute vec2 p;attribute vec2 uv;varying vec2 v;void main(){gl_Position=vec4(p,0.,1.);v=uv;}';
+const fs='precision highp float;uniform sampler2D tex;uniform float blur;uniform vec2 texel;varying vec2 v;void main(){if(blur<.06){gl_FragColor=texture2D(tex,v,-.35);return;}vec4 sum=vec4(0.);float total=0.;for(int i=0;i<28;i++){float f=float(i)+.5;float r=sqrt(f/28.);float a=f*2.399963;float w=exp(-2.*r*r);sum+=texture2D(tex,v+vec2(cos(a),sin(a))*r*(2.*blur)*texel)*w;total+=w;}gl_FragColor=sum/total;}';
+let program=null,buffer=null,loc={};
+function initGL(){if(!gl)return false;try{function sh(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}program=gl.createProgram();gl.attachShader(program,sh(gl.VERTEX_SHADER,vs));gl.attachShader(program,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));loc={p:gl.getAttribLocation(program,"p"),uv:gl.getAttribLocation(program,"uv"),blur:gl.getUniformLocation(program,"blur"),texel:gl.getUniformLocation(program,"texel"),tex:gl.getUniformLocation(program,"tex")};buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,24*4,gl.DYNAMIC_DRAW);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);return true}catch(e){console.warn(e);return false}}
+function upload(){textures=images.map(im=>{let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);let ex=gl.getExtension("EXT_texture_filter_anisotropic");if(ex)gl.texParameterf(gl.TEXTURE_2D,ex.TEXTURE_MAX_ANISOTROPY_EXT,4);return t})}
+function drawGL(b){let dpr=Math.min(devicePixelRatio||1,2),pad=b.blur>0.06?2.2*b.blur:0,left=b.x-pad,top=b.y-pad,w=b.w+pad*2,h=b.h+pad*2,x1=left/W*2-1,x2=(left+w)/W*2-1,y1=1-top/H*2,y2=1-(top+h)/H*2,u1=-pad/w,v1=-pad/h,u2=1+pad/w,v2=1+pad/h,a=new Float32Array([x1,y1,u1,v1,x2,y1,u2,v1,x1,y2,u1,v2,x1,y2,u1,v2,x2,y1,u2,v1,x2,y2,u2,v2]);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,a);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,2,gl.FLOAT,false,16,0);gl.enableVertexAttribArray(loc.uv);gl.vertexAttribPointer(loc.uv,2,gl.FLOAT,false,16,8);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,textures[b.slide]);gl.uniform1i(loc.tex,0);gl.uniform1f(loc.blur,b.blur*dpr*.55);gl.uniform2f(loc.texel,1/2048,1/1024);gl.drawArrays(gl.TRIANGLES,0,6)}
+function bikeList(){let bw=L.bikeW,reach=Math.ceil((W/2+.4*bw)/L.step)+1,center=Math.round(pos),a=[];for(let i=center-reach;i<=center+reach;i++){let o=i-pos,t=Math.min(1,Math.abs(o));if(Math.abs(o*L.step)>W/2+.4*bw+20)continue;let s=1+(.596774-1)*t,q=bw*s/1780;a.push({slide:mod(i,4),x:W/2+o*L.step-1024*q,y:L.bikeY-490.5*q,w:2048*q,h:1024*q,blur:4.5*(bw/762)*t,dist:Math.abs(o)})}return a.sort((a,b)=>b.dist-a.dist)}
+function draw(){if(!ready)return;background(pos);if(gl&&textures.length&&!glLost){gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(program);bikeList().forEach(drawGL)}else if(images.length){let c=canvas.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.setTransform(dpr,0,0,dpr,0,0);bikeList().forEach(b=>{c.save();c.filter=b.blur>.06?"blur("+b.blur+"px)":"none";c.drawImage(images[b.slide],b.x,b.y,b.w,b.h);c.restore()})}}
+function schedule(delay=2000){clearTimeout(autoplay);if(reduce.matches||!ready||document.hidden||paused||dragState||move)return;autoplay=setTimeout(()=>start(Math.round(pos)+1),delay)}
+function start(to,from=pos,when=performance.now(),duration=1400){clearTimeout(autoplay);if(reduce.matches){pos=Math.round(to);move=null;draw();schedule();return}move={from,to,when,duration};if(!raf)raf=requestAnimationFrame(tick)}
+function tick(now){raf=0;if(!move)return;let x=clamp((now-move.when)/move.duration,0,1);pos=move.from+(move.to-move.from)*ease(x);draw();if(x>=1){pos=move.to;move=null;draw();if(queued){let q=queued;queued=0;start(Math.round(pos)+q)}else schedule()}else raf=requestAnimationFrame(tick)}
+function step(dir){if(dragState)return;clearTimeout(autoplay);if(move){queued=dir;return}start(Math.round(pos)+dir)}
+prev.addEventListener("click",()=>step(-1));next.addEventListener("click",()=>step(1));
+function sample(x,t){trail.push({x,t});while(trail.length&&t-trail[0].t>90)trail.shift()}
+drag.addEventListener("pointerdown",e=>{if(!e.isPrimary||e.button!==0)return;clearTimeout(autoplay);if(move){let m=move;pos=m.from+(m.to-m.from)*ease(clamp((performance.now()-m.when)/m.duration,0,1));move=null;if(raf)cancelAnimationFrame(raf);raf=0;draw()}dragState={id:e.pointerId,x:e.clientX,y:e.clientY,start:pos,active:false};trail=[];sample(e.clientX,performance.now());drag.setPointerCapture(e.pointerId)});
+drag.addEventListener("pointermove",e=>{if(!dragState||e.pointerId!==dragState.id)return;let dx=e.clientX-dragState.x,dy=e.clientY-dragState.y;if(!dragState.active){if(Math.abs(dx)<5&&Math.abs(dy)<5)return;if(Math.abs(dx)<=Math.abs(dy))return;dragState.active=true;drag.classList.add("dragging")}pos=dragState.start-dx/L.step;sample(e.clientX,performance.now());draw()});
+function release(e,cancelled){if(!dragState||e.pointerId!==dragState.id)return;let d=dragState;dragState=null;drag.classList.remove("dragging");if(!d.active){let target=move?move.to:Math.round(pos);if(Math.abs(target-pos)<.001){pos=Math.round(pos);draw();schedule()}else start(target);return}let now=performance.now(),a=trail[0],b=trail[trail.length-1],speed=!a||!b||now-b.t>=90?0:(b.x-a.x)/(b.t-a.t),target=Math.round(pos);if(!cancelled&&Math.abs(speed)>.45)target=speed<0?Math.ceil(pos):Math.floor(pos);let delta=target-pos;if(Math.abs(delta)<.0001){pos=target;draw();schedule();return}let dir=Math.sign(delta),remaining=Math.min(1,Math.abs(delta));start(target,target-dir,now-invEase(1-remaining)*1400,1400)}
+drag.addEventListener("pointerup",e=>release(e,false));drag.addEventListener("pointercancel",e=>release(e,true));drag.addEventListener("lostpointercapture",e=>release(e,true));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(autoplay);else schedule()});document.addEventListener("focusin",()=>{if(document.activeElement.matches("button")){paused=true;clearTimeout(autoplay)}});document.addEventListener("focusout",()=>setTimeout(()=>{paused=!!document.activeElement.matches("button");if(!paused)schedule()},0));reduce.addEventListener?.("change",()=>{clearTimeout(autoplay);if(reduce.matches&&move){pos=Math.round(pos);move=null;draw()}else schedule()});
+function reveal(){if(!hero.classList.contains("pending"))return;hero.classList.remove("pending");hero.classList.add("reveal");if(ready)schedule(3000)}
+const observer=new ResizeObserver(()=>layout());observer.observe(hero);layout();
+hero.addEventListener("webglcontextlost",e=>{e.preventDefault();glLost=true;ready=false;clearTimeout(autoplay);if(raf)cancelAnimationFrame(raf);raf=0});hero.addEventListener("webglcontextrestored",()=>{glLost=false;if(initGL()){upload();ready=true;draw();schedule()}});
+let fontPromise=document.fonts?document.fonts.load('450 100px "Albert Sans"').catch(()=>[]):Promise.resolve([]);
+let sheetPromise=loadImage(WEBP).catch(()=>loadImage(PNG)).then(sheet=>{images=boxes.map((_,i)=>makeTexture(sheet,i));if(gl&&initGL())upload();ready=true;draw()}).catch(err=>{console.error("HalvenMotos bike sheet could not load",err);status.textContent="Motorcycle image failed to load. Check the image host connection.";});
+Promise.allSettled([fontPromise,sheetPromise]).then(()=>{layout();draw();requestAnimationFrame(reveal)});setTimeout(reveal,6000);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
